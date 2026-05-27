@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dr. Fitsum Clinic</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue: #2563EB;
+    --blue-light: #EFF6FF;
+    --blue-mid: #BFDBFE;
+    --blue-dark: #1E40AF;
+    --text: #0F172A;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --white: #FFFFFF;
+    --bg: #F8FAFF;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); line-height: 1.6; }
+
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: var(--blue-dark); letter-spacing: -0.02em; }
+  .nav-logo span { color: var(--blue); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 0.9rem; color: var(--muted); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--blue); }
+  .nav-cta {
+    background: var(--blue); color: white; border: none; border-radius: 8px;
+    padding: 0.5rem 1.25rem; font-size: 0.875rem; font-weight: 500; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--blue-dark); }
+
+  .hero {
+    background: var(--bg);
+    padding: 5rem 2rem 4rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .hero-tag {
+    display: inline-block; background: var(--blue-light); color: var(--blue);
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.05em;
+    padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 1.25rem;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    line-height: 1.15; color: var(--text);
+    letter-spacing: -0.02em; margin-bottom: 1.25rem;
+  }
+  .hero h1 em { color: var(--blue); font-style: italic; }
+  .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 2rem; max-width: 420px; line-height: 1.75; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--blue); color: white; border: none; border-radius: 8px;
+    padding: 0.75rem 1.75rem; font-size: 0.925rem; font-weight: 500; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--blue-dark); }
+  .btn-outline {
+    background: transparent; color: var(--blue); border: 1.5px solid var(--blue-mid);
+    border-radius: 8px; padding: 0.75rem 1.75rem; font-size: 0.925rem; font-weight: 500;
+    cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--blue); }
+  .hero-card {
+    background: white; border-radius: 20px; border: 1px solid var(--border);
+    padding: 2rem; box-shadow: 0 4px 40px rgba(37,99,235,0.07);
+  }
+  .hero-avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue-mid), var(--blue));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif; font-size: 1.8rem; color: white;
+    margin-bottom: 1rem;
+  }
+  .hero-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.2rem; margin-bottom: 0.25rem; }
+  .hero-card .role { font-size: 0.85rem; color: var(--blue); font-weight: 500; margin-bottom: 1.25rem; }
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.25rem; }
+  .stat { background: var(--bg); border-radius: 10px; padding: 0.85rem; text-align: center; }
+  .stat-num { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: var(--blue); }
+  .stat-label { font-size: 0.75rem; color: var(--muted); margin-top: 0.1rem; }
+  .open-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: #ECFDF5; color: #059669; font-size: 0.8rem; font-weight: 500;
+    padding: 0.3rem 0.75rem; border-radius: 999px; margin-top: 1rem;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #10B981; }
+
+  .section { padding: 4.5rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; color: var(--blue); text-transform: uppercase; margin-bottom: 0.5rem; }
+  .section-title { font-family: 'DM Serif Display', serif; font-size: clamp(1.8rem, 3vw, 2.4rem); letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+  .section-sub { color: var(--muted); max-width: 480px; }
+  .section-head { margin-bottom: 2.5rem; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+  .service-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 14px;
+    padding: 1.5rem; transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .service-card:hover { box-shadow: 0 4px 24px rgba(37,99,235,0.09); border-color: var(--blue-mid); }
+  .service-icon {
+    width: 44px; height: 44px; border-radius: 10px; background: var(--blue-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin-bottom: 1rem;
+  }
+  .service-card h4 { font-weight: 500; font-size: 1rem; margin-bottom: 0.4rem; }
+  .service-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+
+  .why-section { background: var(--bg); padding: 4.5rem 2rem; }
+  .why-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .why-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+  .why-item { display: flex; align-items: flex-start; gap: 0.85rem; }
+  .why-check {
+    width: 24px; height: 24px; border-radius: 50%; background: var(--blue); color: white;
+    display: flex; align-items: center; justify-content: center; font-size: 0.75rem; flex-shrink: 0; margin-top: 2px;
+  }
+  .why-item-text strong { display: block; font-weight: 500; font-size: 0.95rem; }
+  .why-item-text span { font-size: 0.85rem; color: var(--muted); }
+  .hours-card { background: white; border-radius: 16px; border: 1px solid var(--border); padding: 1.75rem; }
+  .hours-card h4 { font-family: 'DM Serif Display', serif; font-size: 1.1rem; margin-bottom: 1.25rem; }
+  .hours-row { display: flex; justify-content: space-between; font-size: 0.9rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+  .hours-row:last-of-type { border-bottom: none; }
+  .hours-row span:last-child { color: var(--blue); font-weight: 500; }
+
+  .contact-section { padding: 4.5rem 2rem; max-width: 780px; margin: 0 auto; text-align: center; }
+  .contact-form { background: var(--bg); border-radius: 16px; padding: 2.5rem; text-align: left; margin-top: 2rem; border: 1px solid var(--border); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 0.4rem; color: var(--muted); }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 0.7rem 0.9rem; border-radius: 8px;
+    border: 1px solid var(--border); background: white;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--text);
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--blue); }
+  .form-group textarea { height: 90px; resize: none; }
+  .form-submit {
+    width: 100%; background: var(--blue); color: white; border: none;
+    border-radius: 8px; padding: 0.85rem; font-size: 0.95rem; font-weight: 500;
+    cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background 0.2s; margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: var(--blue-dark); }
+
+  footer {
+    background: var(--text); color: #CBD5E1;
+    padding: 2.5rem 2rem;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+  footer .footer-logo { font-family: 'DM Serif Display', serif; font-size: 1.1rem; color: white; }
+  footer p { font-size: 0.8rem; }
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    color: var(--blue); text-decoration: none; font-size: 0.875rem; font-weight: 500;
+    padding: 0.5rem 1rem; border: 1px solid var(--blue-mid); border-radius: 8px;
+    transition: all 0.2s; margin: 1rem 2rem; display: inline-flex;
+  }
+  .back-btn:hover { background: var(--blue-light); }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-left { animation: fadeUp 0.6s ease both; }
+  .hero-card { animation: fadeUp 0.7s 0.15s ease both; }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+    .why-inner { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<a href="index.html" class="back-btn">← Back to Hilary's Portfolio</a>
+
+<nav>
+  <div class="nav-logo">Dr. <span>Fitsum</span> Clinic</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta">Book Appointment</button>
+</nav>
+
+<div style="background: var(--bg);">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">General &amp; Family Medicine</div>
+      <h1>Your family's health, <em>in caring hands</em></h1>
+      <p>Dr. Fitsum's clinic offers comprehensive, personalized care for patients of all ages — from routine check-ups to chronic disease management.</p>
+      <div class="hero-btns">
+        <button class="btn-primary">Book Appointment</button>
+        <button class="btn-outline">Learn More</button>
+      </div>
+    </div>
+    <div>
+      <div class="hero-card">
+        <div class="hero-avatar">F</div>
+        <h3>Dr. Fitsum</h3>
+        <div class="role">General &amp; Family Physician</div>
+        <p style="font-size:0.875rem; color:var(--muted); line-height:1.65;">Dedicated to providing compassionate, evidence-based medical care for individuals and families.</p>
+        <div class="stat-row">
+          <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Years Experience</div></div>
+          <div class="stat"><div class="stat-num">2k+</div><div class="stat-label">Patients Served</div></div>
+        </div>
+        <div class="open-badge"><div class="dot"></div> Open Today</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider"/>
+
+<section class="section" id="services">
+  <div class="section-head">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Comprehensive Family Care</h2>
+    <p class="section-sub">From prevention to treatment, we cover the full spectrum of primary healthcare needs.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">🩺</div><h4>General Check-ups</h4><p>Routine physical exams, health screenings, and preventive care for all ages.</p></div>
+    <div class="service-card"><div class="service-icon">👨‍👩‍👧</div><h4>Family Medicine</h4><p>Ongoing care for your entire family under one trusted physician.</p></div>
+    <div class="service-card"><div class="service-icon">💉</div><h4>Vaccinations</h4><p>Complete immunization services for children and adults alike.</p></div>
+    <div class="service-card"><div class="service-icon">❤️</div><h4>Chronic Disease Care</h4><p>Management of diabetes, hypertension, asthma, and other chronic conditions.</p></div>
+    <div class="service-card"><div class="service-icon">🧪</div><h4>Lab &amp; Diagnostics</h4><p>On-site lab tests and referrals for imaging and specialist investigations.</p></div>
+    <div class="service-card"><div class="service-icon">🧒</div><h4>Pediatric Care</h4><p>Dedicated healthcare for infants, children, and teenagers.</p></div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<div class="why-section" id="about">
+  <div class="why-inner">
+    <div>
+      <div class="section-label">Why Choose Us</div>
+      <h2 class="section-title">Care built on trust</h2>
+      <ul class="why-list">
+        <li class="why-item"><div class="why-check">✓</div><div class="why-item-text"><strong>Patient-first approach</strong><span>Every patient is treated with dignity, patience, and full attention.</span></div></li>
+        <li class="why-item"><div class="why-check">✓</div><div class="why-item-text"><strong>Experienced physician</strong><span>Over a decade of clinical experience across diverse patient needs.</span></div></li>
+        <li class="why-item"><div class="why-check">✓</div><div class="why-item-text"><strong>Modern facilities</strong><span>Clean, comfortable clinic equipped with up-to-date medical tools.</span></div></li>
+        <li class="why-item"><div class="why-check">✓</div><div class="why-item-text"><strong>Easy appointments</strong><span>Flexible scheduling with minimal wait times.</span></div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="hours-card">
+        <h4>Clinic Hours</h4>
+        <div class="hours-row"><span>Monday – Friday</span><span>8:00 AM – 6:00 PM</span></div>
+        <div class="hours-row"><span>Saturday</span><span>9:00 AM – 3:00 PM</span></div>
+        <div class="hours-row"><span>Sunday</span><span>Closed</span></div>
+        <div style="margin-top:1.5rem; padding:1rem; background:var(--blue-light); border-radius:10px; font-size:0.875rem; color:var(--blue);">
+          📞 For emergencies, please call us directly or visit the nearest hospital.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider"/>
+
+<section class="contact-section" id="contact">
+  <div class="section-label" style="text-align:center;">Get In Touch</div>
+  <h2 class="section-title">Book an Appointment</h2>
+  <p class="section-sub" style="margin:0 auto; text-align:center;">Fill in the form below and we'll confirm your appointment within 24 hours.</p>
+  <div class="contact-form">
+    <div class="form-row">
+      <div class="form-group"><label>First Name</label><input type="text" placeholder="Abebe" /></div>
+      <div class="form-group"><label>Last Name</label><input type="text" placeholder="Kebede" /></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+251 9xx xxx xxx" /></div>
+      <div class="form-group">
+        <label>Service</label>
+        <select>
+          <option>General Check-up</option>
+          <option>Family Medicine</option>
+          <option>Vaccination</option>
+          <option>Chronic Disease Care</option>
+          <option>Lab &amp; Diagnostics</option>
+          <option>Pediatric Care</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group"><label>Message (optional)</label><textarea placeholder="Any specific concerns or notes..."></textarea></div>
+    <button class="form-submit">Submit Appointment Request</button>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="footer-logo">Dr. Fitsum Clinic</div>
+    <p style="margin-top:0.35rem;">General &amp; Family Medicine · Addis Ababa, Ethiopia</p>
+  </div>
+  <p>© 2026 Dr. Fitsum Clinic. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
